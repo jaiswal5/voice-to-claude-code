@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  .github/ISSUE_TEMPLATE/config.yml — picker shown when someone
+  clicks "New issue" in the GitHub web UI.
+-->
+<templates>
+  <blank>true</blank>
+  <contact_links>
+    <name>Discussions (Q&A / recipes</name>
+    <url>https://github.com/jaiswal5/voice-to-claude-code/discussions</url>
+    <about>
+      Best for "what model should I pick", "what's the best hotkey for X",
+      or any question where the answer is a recipe, not a code change.
+   </about>
+ </contact_links>
+  <contact_links>
+    <name>Security disclosure (private</name>
+    <url>https://github.com/jaiswal5/voice-to-claude-code/blob/main/SECURITY.md</url>
+    <about>
+      See SECURITY.md before opening a public issue for anything that
+      could be a vulnerability. Security@voice-to-claude-code.dev is the
+      right channel.
+   </about>
+ </contact_links>
+  <contact_links>
+    <name>Documentation</name>
+    <url>https://github.com/jaiswal5/voice-to-claude-code/blob/main/README.md</url>
+    <about>
+      The README, CHANGELOG, and CONTRIBUTING docs already cover most
+      questions — check there first.
+   </about>
+ </contact_links>
+</templates>

@@ -1,0 +1,75 @@
+name: Feature request
+description: Propose a new feature or a behaviour change.
+title: "[feature] "
+labels: ["enhancement", "triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the proposal. Clear "why" and "what" are the most
+        helpful part — "how" can be refined in the discussion.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - "Capture mode (--hotkey / --duration / --start-key)"
+        - "Backend (faster-whisper / openai-whisper / mlx-whisper)"
+        - "Whisper model registry"
+        - "Output (clipboard / paste / notes.md)"
+        - "System tray indicator"
+        - "Setup UI / settings persistence"
+        - "Cross-platform packaging (Homebrew / Scoop / winget)"
+        - "Accessibility"
+        - "Documentation / examples"
+        - "Other"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: "What pain point does this fix? Who benefits?"
+      placeholder: |
+        Right now the daemon requires me to pick a single language
+        at setup time. I switch between English docs and Nepali chat
+        in the same session; relaunching is annoying.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: "Sketch how you'd want it to work from a user's perspective."
+      placeholder: |
+        Add a per-cycle language override, e.g. `vtc --lang ne
+        --hotkey f9` overrides `~/.voice_to_code_settings.json`'s
+        language only for this command line.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: "What else was on the table, and why isn't this one?"
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: How would you test it?
+      description: "A quick test sketch helps; the maintainer team writes the final one."
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: "I'm willing to send a PR for this myself"
+        - label: "I discussed this in Discussions first (paste link below)"
+        - label: "This is a breaking change and needs a major version bump"

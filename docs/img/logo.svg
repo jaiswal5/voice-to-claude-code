@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#5B9BFF"/>
+      <stop offset="60%" stop-color="#3A6FE0"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+   </radialGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#cfe0ff"/>
+   </linearGradient>
+ </defs>
+  <!-- Soft halo -->
+  <circle cx="96" cy="96" r="92" fill="url(#g)"/>
+  <circle cx="96" cy="96" r="92" fill="none" stroke="#1E3A8A" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Microphone body -->
+  <rect x="76" y="48" width="40" height="74" rx="20" fill="url(#m)"/>
+  <!-- Grille lines -->
+  <g stroke="#3A6FE0" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <line x1="84" y1="64" x2="108" y2="64"/>
+    <line x1="84" y1="76" x2="108" y2="76"/>
+    <line x1="84" y1="88" x2="108" y2="88"/>
+    <line x1="84" y1="100" x2="108" y2="100"/>
+ </g>
+  <!-- Mic stand (curve + base) -->
+  <path d="M64 100 Q64 138 96 138 Q128 138 128 100" fill="none"
+        stroke="#cfe0ff" stroke-width="6" stroke-linecap="round"/>
+  <line x1="96" y1="138" x2="96" y2="156" stroke="#cfe0ff" stroke-width="6" stroke-linecap="round"/>
+  <rect x="68" y="156" width="56" height="8" rx="4" fill="#cfe0ff"/>
+  <!-- Sound waves -->
+  <g fill="none" stroke="#cfe0ff" stroke-width="4" stroke-linecap="round" opacity="0.85">
+    <path d="M40 78 Q30 96 40 114"/>
+    <path d="M24 64 Q12 96 24 128"/>
+    <path d="M152 78 Q162 96 152 114"/>
+    <path d="M168 64 Q180 96 168 128"/>
+ </g>
+</svg>

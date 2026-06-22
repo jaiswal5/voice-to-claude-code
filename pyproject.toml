@@ -1,0 +1,196 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ---------------------------------------------------------------------------
+# Project metadata
+# ---------------------------------------------------------------------------
+[project]
+name = "voice-to-claude-code"
+version = "2.0.0"
+description = "Hands-free voice dictation CLI for terminals and AI-assisted code editors. Three Whisper backends, any model, plug-and-play hotkeys."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Anand Jaiswal", email = "anand.jaiswal@users.noreply.github.com" },
+]
+keywords = [
+    "voice-to-code",
+    "voice-to-claude-code",
+    "dictation",
+    "whisper",
+    "faster-whisper",
+    "openai-whisper",
+    "mlx-whisper",
+    "speech-to-text",
+    "stt",
+    "hands-free",
+    "accessibility",
+    "cli",
+    "voice-coding",
+    "ai-coding-assistant",
+    "insert-key-dictation",
+    "claude-code",
+    "cursor",
+    "speech-recognition",
+    "transcription",
+    "transcriber",
+    "windows-tray",
+    "pystray",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+    "Environment :: POSIX :: Linux",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Natural Language :: Multilingual",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office Productivity :: Speech",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+
+# Hard dependencies — everything needed for the default backend out of the box.
+dependencies = [
+    "faster-whisper>=1.0.0",
+    "numpy>=1.24.0",
+    "sounddevice>=0.4.6",
+    "pynput>=1.7.7",
+    "pyperclip>=1.8.2",
+]
+
+[project.optional-dependencies]
+# Reference PyTorch Whisper backend. Slower than faster-whisper on CPU,
+# but a useful cross-check and supports more recent model variants.
+openai = ["openai-whisper>=20231117"]
+
+# Apple-Silicon native Metal acceleration via mlx.
+mlx    = ["mlx-whisper>=0.4.0"]
+
+# System tray indicator.
+tray   = [
+    "pystray>=0.19.5",
+    "Pillow>=10.0.0",
+]
+
+# First-run setup dialog. Tkinter ships with Python so this is a no-op on
+# Windows; on Linux distros without ``python3-tk`` it pulls the lib in.
+setup  = []
+
+# Dev tooling: tests, lint, coverage.
+dev    = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "types-requests",
+]
+
+all    = [
+    "voice-to-claude-code[openai,mlx,tray,setup,dev]",
+]
+
+# ---------------------------------------------------------------------------
+# URLs
+# ---------------------------------------------------------------------------
+[project.urls]
+Homepage       = "https://github.com/jaiswal5/voice-to-claude-code"
+Repository     = "https://github.com/jaiswal5/voice-to-claude-code.git"
+Issues         = "https://github.com/jaiswal5/voice-to-claude-code/issues"
+Discussions    = "https://github.com/jaiswal5/voice-to-claude-code/discussions"
+Changelog      = "https://github.com/jaiswal5/voice-to-claude-code/blob/main/CHANGELOG.md"
+Documentation  = "https://github.com/jaiswal5/voice-to-claude-code/blob/main/README.md"
+Funding        = "https://github.com/sponsors/jaiswal5"
+
+# ---------------------------------------------------------------------------
+# Console scripts
+# ---------------------------------------------------------------------------
+[project.scripts]
+vtc          = "voice_to_claude_code.cli:main"
+vtc-setup    = "voice_to_claude_code.setup_ui:main"
+vtc-tray     = "voice_to_claude_code.tray:main"
+
+# ---------------------------------------------------------------------------
+# Setuptools configuration
+# ---------------------------------------------------------------------------
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voice_to_claude_code = ["py.typed"]
+
+# ---------------------------------------------------------------------------
+# Dependency files (kept in sync with [project.dependencies] and
+# [project.optional-dependencies]. CI installs requirements + requirements-dev
+# and the package itself is pip-installable editable.
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+markers = [
+    "integration: end-to-end tests that touch network or microphone",
+]
+
+[tool.coverage.run]
+source = ["voice_to_claude_code"]
+omit = ["*/tests/*", "*/.venv/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+# ---------------------------------------------------------------------------
+# Ruff (lint + format)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle + pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "N",             # pep8-naming
+    "SIM",           # simplify
+    "RUF",           # ruff-specific
+    "BLE",           # blind-except
+]
+ignore = [
+    "E501",          # line length handled by formatter
+    "BLE001",        # bare except is intentional in error-handling glue
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N", "SIM"]
+
+# ---------------------------------------------------------------------------
+# mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["tests/", "scripts/"]

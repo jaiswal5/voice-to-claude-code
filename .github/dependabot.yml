@@ -1,0 +1,48 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "auto-update"
+    groups:
+      runtime:
+        applies-to: version-updates
+        patterns:
+          - "faster-whisper"
+          - "numpy"
+          - "sounddevice"
+          - "pynput"
+          - "pyperclip"
+      dev:
+        applies-to: version-updates
+        patterns:
+          - "pytest"
+          - "pytest-cov"
+          - "ruff"
+          - "mypy"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+      - "auto-update"
+
+  - package-ecosystem: "devcontainers"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    labels:
+      - "dependencies"
+      - "auto-update"

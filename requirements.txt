@@ -1,0 +1,21 @@
+# voice-to-claude-code — runtime + development dependencies.
+#
+# Tests/CI use requirements-dev.txt on top of this. End users
+# ``pip install voice-to-claude-code`` get this file automatically via
+# pyproject.toml's ``dependencies`` list, which should mirror this
+# file. Keep them in sync.
+
+# Runtime minimum versions known-good at release time.
+faster-whisper>=1.0.0
+numpy>=1.24.0
+sounddevice>=0.4.6
+pynput>=1.7.7
+pyperclip>=1.8.2
+
+# System-tray indicator path. Optional dep — the headless daemon
+# only requires the imports above. pystray + Pillow are pulled in
+# by ``pip install voice-to-claude-code[tray]`` extra.
+
+# Optional backends:
+#   pip install voice-to-claude-code[openai]  → openai-whisper
+#   pip install voice-to-claude-code[mlx]     → mlx-whisper (Apple Silicon)

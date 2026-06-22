@@ -1,0 +1,113 @@
+name: Bug report
+description: Something broke. Help me reproduce it.
+title: "[bug] "
+labels: ["bug", "triage"]
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. The template below is
+        designed to give the maintainer enough context to reproduce on
+        day one — please fill in as much as you can.
+
+  - type: input
+    id: version
+    attributes:
+      label: Voice-to-Claude-Code version
+      description: "Run `pip show voice-to-claude-code | grep Version`, or `vtc --version`."
+      placeholder: "2.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version (`python --version`)
+      placeholder: "3.12.3"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: "Windows 11 / Ubuntu 24.04 / macOS 14.2 — or anything else that applies."
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+
+  - type: input
+    id: backend
+    attributes:
+      label: Backend + model
+      description: "faster-whisper + base.en, mlx-whisper + turbo, etc."
+      placeholder: "faster-whisper + base.en"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Capture mode
+      description: "How were you recording when it broke?"
+      options:
+        - "--duration N (fixed window)"
+        - "--enter (Enter to start / stop)"
+        - "--hotkey KEY (push-to-talk)"
+        - "--start-key KEY (dictation daemon)"
+        - "Tray indicator (`vtc-tray`)"
+        - "Setup dialog (`vtc --setup`)"
+        - "Other (see description)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: "The exact commands you ran, in order."
+      placeholder: |
+        $ vtc --hotkey f5
+        [describe what you did, what you saw, what you expected]
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: "Include stderr / log output if you have it."
+      placeholder: |
+        [err] recorder init failed: ...
+        Traceback (most recent call last):
+          ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: |
+        I expected Ctrl+V to land in the focused editor.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (if any)
+      description: "The daemon prints to stderr; pipe to a file with `2> daemond.log`."
+      placeholder: |
+        ```
+        [warm] faster-whisper base.en ready in 2.4s
+        ...
+        ```
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: "Microphone model, audio interface, hotkey conflicts (F5 with browser refresh, etc.)."

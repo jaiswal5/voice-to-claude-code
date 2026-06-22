@@ -1,0 +1,26 @@
+* @anandjaiswal
+
+# Anything under docs/ is community-writable — anyone can review.
+/docs/                   @anandjaiswal
+
+# CI workflows are owner-only because they ship tokens and secrets.
+/.github/                 @anandjaiswal
+
+# Releasing is owner-only.
+/.github/workflows/release.yml  @anandjaiswal
+/pyproject.toml           @anandjaiswal
+/requirements.txt         @anandjaiswal
+/requirements-dev.txt     @anandjaiswal
+
+# Code, tests, and CLI are community-writable.
+/src/                     @anandjaiswal
+/tests/                   @anandjaiswal
+/scripts/                 @anandjaiswal
+/README.md                @anandjaiswal
+/CHANGELOG.md             @anandjaiswal
+/CODE_OF_CONDUCT.md       @anandjaiswal
+/CONTRIBUTING.md          @anandjaiswal
+/SECURITY.md              @anandjaiswal
+
+# Lockfiles and lockfile-derived files.
+/*.lock                   @anandjaiswal
