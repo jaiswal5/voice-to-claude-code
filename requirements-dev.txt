@@ -15,4 +15,4 @@ mypy>=1.10.0
 types-requests
 
 # Build tooling (used by pyproject.toml hooks).
-build>=1.0.0
+build>=1.5.0
