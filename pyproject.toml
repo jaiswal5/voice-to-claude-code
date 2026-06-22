@@ -121,9 +121,11 @@ Funding        = "https://github.com/sponsors/jaiswal5"
 # Console scripts
 # ---------------------------------------------------------------------------
 [project.scripts]
-vtc          = "voice_to_claude_code.cli:main"
-vtc-setup    = "voice_to_claude_code.setup_ui:main"
-vtc-tray     = "voice_to_claude_code.tray:main"
+vtc                = "voice_to_claude_code.cli:main"
+vtc-setup          = "voice_to_claude_code.setup_ui:main"
+vtc-tray           = "voice_to_claude_code.tray:main"
+vtc-install-startup = "voice_to_claude_code.install_autostart:install"
+vtc-uninstall-startup = "voice_to_claude_code.install_autostart:uninstall"
 
 # ---------------------------------------------------------------------------
 # Setuptools configuration
